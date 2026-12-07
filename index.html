@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <link rel="icon" href="data:,">
+    <title>AKTS Defteri</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="AKTS Defteri ana sayfa">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>akts<span class="brand-light">defteri</span></span>
+        </a>
+
+        <section class="sidebar-section" aria-labelledby="teams-heading">
+          <div class="section-heading">
+            <h2 id="teams-heading">Ekipler</h2>
+          </div>
+          <form id="create-team-form" class="inline-form">
+            <label class="sr-only" for="team-name">Yeni ekip adı</label>
+            <input id="team-name" name="teamName" maxlength="60" placeholder="Yeni ekip adı" required>
+            <button class="icon-button" type="submit" aria-label="Ekip oluştur">+</button>
+          </form>
+          <div id="team-list" class="team-list"></div>
+        </section>
+
+        <section class="sidebar-section notebook-section" aria-labelledby="notebooks-heading">
+          <div class="section-heading">
+            <h2 id="notebooks-heading">Ders defterleri</h2>
+            <button id="new-notebook-button" class="text-button" type="button">+ Yeni</button>
+          </div>
+          <div id="notebook-list" class="notebook-list"></div>
+        </section>
+
+        <p class="sidebar-note">Defterler bu tarayıcıda saklanır.</p>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">ÖĞREN · HESAPLA · KAYDET</p>
+            <h1 id="page-title">AKTS Defteri</h1>
+          </div>
+          <span class="save-indicator"><span class="status-dot"></span> Yerel çalışma alanı</span>
+        </header>
+
+        <nav class="tabs" aria-label="Ana menü">
+          <button class="tab-button is-active" type="button" data-page="notebook">Ders defteri</button>
+          <button class="tab-button" type="button" data-page="practice">Hesaplama alıştırması</button>
+        </nav>
+
+        <section id="workspace" class="workspace" aria-live="polite"></section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
