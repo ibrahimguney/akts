@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "0.1.0",
+  "id": "f35b2d8e-1ca4-4f5c-b09b-893a644e31c8",
+  "developer": {
+    "name": "AKTS Defteri",
+    "websiteUrl": "https://ibrahimguney.github.io/akts/",
+    "privacyUrl": "https://ibrahimguney.github.io/akts/privacy.html",
+    "termsOfUseUrl": "https://ibrahimguney.github.io/akts/terms.html"
+  },
+  "name": {
+    "short": "AKTS Defteri",
+    "full": "AKTS Öğrenme Defteri"
+  },
+  "description": {
+    "short": "Ders iş yükünü kaydedin ve AKTS hesabını öğrenin.",
+    "full": "Teams ekipleri için AKTS iş yükü defteri ve uygulamalı hesaplama."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#2E694C",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://ibrahimguney.github.io/akts/teams-config.html",
+      "canUpdateConfiguration": true,
+      "scopes": [
+        "team"
+      ],
+      "context": [
+        "channelTab"
+      ]
+    }
+  ],
+  "validDomains": [
+    "ibrahimguney.github.io"
+  ]
+}

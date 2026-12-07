@@ -14,4 +14,4 @@ Bu ilk prototip verileri yalnızca açık olan tarayıcının `localStorage` ala
 
 ## Microsoft Teams entegrasyonu
 
-Teams sekmesi ve Entra ID / Microsoft Graph hazırlık adımları için [`teams/README.md`](teams/README.md) dosyasına bakın. Entegrasyon taslağı henüz etkin değildir; gerçek tenant, uygulama kaydı ve HTTPS barındırma bilgileriyle yapılandırılmalıdır.
+Teams sekme paketi ve kurulum adımları için [`teams/README.md`](teams/README.md) dosyasına bakın. Sekme, Teams kanal bağlamını kullanarak defterleri ekip başına tarayıcıda ayırır. Ekip üyeleriyle ortak kayıt veya Microsoft Graph üye eşitlemesi henüz yoktur.

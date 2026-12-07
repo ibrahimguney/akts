@@ -8,7 +8,9 @@ const teamList = document.querySelector("#team-list");
 const notebookList = document.querySelector("#notebook-list");
 const toast = document.querySelector("#toast");
 
-let state = loadState();
+let activeStorageKey = STORAGE_KEY;
+let teamsContext = null;
+let state = emptyState();
 let activePage = "notebook";
 let creatingNotebook = false;
 let toastTimer;
@@ -17,9 +19,9 @@ function emptyState() {
   return { teams: [], notebooks: [], selectedTeamId: null, selectedNotebookId: null };
 }
 
-function loadState() {
+function loadState(key = activeStorageKey) {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(key);
     if (!saved) return emptyState();
 
     const parsed = JSON.parse(saved);
@@ -42,7 +44,7 @@ function loadState() {
 
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(activeStorageKey, JSON.stringify(state));
     return true;
   } catch (error) {
     console.error("AKTS Defteri verileri kaydedilemedi.", error);
@@ -86,7 +88,56 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2800);
 }
 
+async function initializeTeamsContext() {
+  if (window.self === window.top) return;
+  if (!window.microsoftTeams) {
+    teamsContext = { error: "Teams SDK yüklenemedi. İnternet bağlantısını kontrol edin ve sekmeyi yeniden yükleyin." };
+    return;
+  }
+
+  try {
+    await window.microsoftTeams.app.initialize();
+    const context = await window.microsoftTeams.app.getContext();
+    if (context.page?.frameContext !== "content") return;
+
+    const teamId = context.team?.groupId || context.team?.internalId;
+    if (!teamId) {
+      teamsContext = { error: "Teams ekip bilgisi alınamadı. Sekmeyi bir ekip kanalına yeniden ekleyin." };
+      return;
+    }
+
+    const tenantId = context.user?.tenant?.id || "tenant";
+    teamsContext = {
+      teamId: String(teamId),
+      teamName: String(context.team?.displayName || "Teams ekibi")
+    };
+    activeStorageKey = `${STORAGE_KEY}:${encodeURIComponent(tenantId)}:${encodeURIComponent(teamsContext.teamId)}`;
+    state = loadState();
+    state.teams = state.teams.filter((team) => team.id === teamsContext.teamId);
+    state.notebooks = state.notebooks.filter((notebook) => notebook.teamId === teamsContext.teamId);
+    if (!state.teams.length) {
+      state.teams.push({ id: teamsContext.teamId, name: teamsContext.teamName });
+    }
+    state.selectedTeamId = teamsContext.teamId;
+    if (!state.notebooks.some((notebook) => notebook.id === state.selectedNotebookId)) {
+      state.selectedNotebookId = state.notebooks.find((notebook) => notebook.teamId === teamsContext.teamId)?.id || null;
+    }
+    saveState();
+  } catch (error) {
+    console.error("Teams sekme bağlamı alınamadı.", error);
+    teamsContext = { error: "Teams bağlamı alınamadı. Sekmeyi yeniden yükleyin." };
+  }
+}
+
 function renderSidebar() {
+  document.querySelector("#create-team-form").hidden = Boolean(teamsContext);
+  document.querySelector(".sidebar-note").textContent = teamsContext
+    ? "Bu ekipteki defterler yalnızca bu tarayıcıda saklanır; diğer üyelerle paylaşılmaz."
+    : "Defterler bu tarayıcıda saklanır.";
+  document.querySelector(".save-indicator").lastChild.textContent = teamsContext
+    ? ` Teams · ${teamsContext.teamName || "bağlam alınamadı"}`
+    : " Yerel çalışma alanı";
+
   teamList.innerHTML = state.teams.length
     ? state.teams.map((team) => `
       <button class="team-item${team.id === state.selectedTeamId ? " is-selected" : ""}"
@@ -127,6 +178,17 @@ function render() {
 }
 
 function renderNotebookPage() {
+  if (teamsContext?.error) {
+    workspace.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">!</div>
+        <h2>Teams ekip bilgisi gerekli</h2>
+        <p>${escapeHTML(teamsContext.error)}</p>
+      </div>
+    `;
+    return;
+  }
+
   if (!state.teams.length) {
     workspace.innerHTML = `
       <div class="empty-state">
@@ -320,6 +382,7 @@ function renderPractice() {
 
 document.querySelector("#create-team-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  if (teamsContext) return;
   const input = event.currentTarget.elements.teamName;
   const name = input.value.trim();
   if (!name) return;
@@ -347,11 +410,12 @@ document.querySelector("#new-notebook-button").addEventListener("click", () => {
 teamList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-team-id]");
   if (!button) return;
+  if (teamsContext && button.dataset.teamId !== teamsContext.teamId) return;
   state.selectedTeamId = button.dataset.teamId;
   state.selectedNotebookId = state.notebooks.find((notebook) => notebook.teamId === state.selectedTeamId)?.id || null;
   creatingNotebook = false;
   saveState();
-  render();
+  initializeTeamsContext().finally(render);
 });
 
 notebookList.addEventListener("click", (event) => {
