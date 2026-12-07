@@ -11,3 +11,7 @@ Hesaplama, **toplam dönemlik öğrenci iş yükü saati ÷ saat/AKTS** formül�
 ## Veri saklama ve kapsam
 
 Bu ilk prototip verileri yalnızca açık olan tarayıcının `localStorage` alanında saklar. Veriler başka öğretim elemanlarıyla paylaşılmaz ve farklı cihazlar arasında eşitlenmez. Gerçek ekip kullanımı için kimlik doğrulama, merkezi veritabanı ve rol/yetki yönetimi eklenmelidir.
+
+## Microsoft Teams entegrasyonu
+
+Teams sekmesi ve Entra ID / Microsoft Graph hazırlık adımları için [`teams/README.md`](teams/README.md) dosyasına bakın. Entegrasyon taslağı henüz etkin değildir; gerçek tenant, uygulama kaydı ve HTTPS barındırma bilgileriyle yapılandırılmalıdır.

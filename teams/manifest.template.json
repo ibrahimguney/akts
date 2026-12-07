@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "0.1.0",
+  "id": "00000000-0000-4000-8000-000000000000",
+  "developer": {
+    "name": "AKTS Defteri",
+    "websiteUrl": "https://YOUR_APP_DOMAIN",
+    "privacyUrl": "https://YOUR_APP_DOMAIN/privacy",
+    "termsOfUseUrl": "https://YOUR_APP_DOMAIN/terms"
+  },
+  "name": {
+    "short": "AKTS Defteri",
+    "full": "AKTS Öğrenme Defteri"
+  },
+  "description": {
+    "short": "Ders iş yükünü kaydedin ve AKTS hesabını öğrenin.",
+    "full": "Teams ekipleri için AKTS iş yükü defteri ve uygulamalı hesaplama."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#2E694C",
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://YOUR_APP_DOMAIN/teams-config",
+      "canUpdateConfiguration": true,
+      "scopes": [
+        "team"
+      ],
+      "context": [
+        "channelTab"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "YOUR_APP_DOMAIN"
+  ],
+  "webApplicationInfo": {
+    "id": "YOUR_ENTRA_CLIENT_ID",
+    "resource": "api://YOUR_APP_DOMAIN/YOUR_ENTRA_CLIENT_ID"
+  }
+}
