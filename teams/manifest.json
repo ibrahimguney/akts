@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
   "manifestVersion": "1.17",
   "supportsChannelFeatures": "tier1",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "id": "f35b2d8e-1ca4-4f5c-b09b-893a644e31c8",
   "developer": {
     "name": "AKTS Defteri",
